@@ -6,25 +6,13 @@ Group Members: Cameron Chase, Zahira Ramirez Caceres, Gianna Crisha Saludo, Ashe
 
 Our project is hosted publicly at [https://cameronchase.net/COSI116A-Group2-Final-Project/](https://cameronchase.net/COSI116A-Group2-Final-Project/).
 
-## Setup
+## Running Locally
 
-**Under no circumstances should you be editing files via the GitHub user interface.** Do all your edits locally after cloning the repository.
+The page must be served over HTTP, since it loads its data with `d3.json` / `d3.csv` and browsers block that from a `file://` URL. No build step or package install is needed: D3 is bundled in `lib/`, and the processed data is committed in `data/`.
 
-1. Clone this repository to your local machine. E.g., in your terminal / command prompt `CD` to where you want this the folder for this activity to be. Then run `git clone <YOUR_REPO_URL>`
-
-1. `CD` or open a terminal / command prompt window into the cloned folder.
-
-1. Start a simple python webserver. E.g., one of these commands:
-    * `python -m http.server 8000`
-    * `python3 -m http.server 8000`
-    * `py -m http.server 8000`
-    If you are using Python 2 you will need to use `python -m SimpleHTTPServer 8000` instead, but please switch to Python 3 as [Python 2 was sunset on 2020.01.01](https://www.python.org/doc/sunset-python-2/).
-
-1. Wait for the output: `Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/)`
-
-1. Now open your web browser (Firefox or Chrome) and navigate to the URL: http://localhost:8000
-
-Opening `index.html` directly from disk (a `file://` URL) does not work, because the page loads `data/sdg.json`, `data/world.geojson` and `data/regions.csv` with `d3.json` / `d3.csv`, which browsers block outside a web server. No build step or package install is needed to view the page: D3 is bundled in `lib/`, and the processed data is already committed in `data/`.
+1. Clone the repository: `git clone https://github.com/cameronschase/COSI116A-Group2-Final-Project.git`
+1. From the cloned folder, start a web server with Python 3: `python3 -m http.server 8000` (or `python -m http.server 8000` / `py -m http.server 8000`).
+1. Open http://localhost:8000 in Firefox or Chrome.
 
 ## Using the Visualization
 
@@ -40,7 +28,7 @@ The page has three linked views (a quadrant scatterplot, a choropleth world map 
 * **Where does your country fit?:** choose a country to select it in every view and compare its progress with other countries and its sub-region, with links to organizations working on the goal it lags on.
 * **Reset:** clears the selection, restores the default thresholds and shows every legend group again.
 
-The demo video (`files/demo.mp4`) is embedded on the page, and the presentation slides are linked from the page's Demo Video section (Google Slides).
+The demo video (`files/demo.mp4`) is embedded in the page's Demo Video section. The [presentation slides](https://docs.google.com/presentation/d/1Bwd0uhCS5pbJkfTcYkPiizHIP8VCYyJyoX6yDwT_E7A/edit?usp=sharing) (Google Slides) are linked at the end of the Visualization explanation section.
 
 ## File Structure
 
@@ -100,7 +88,3 @@ python scripts/build_regions.py <all.csv> data/regions.csv
 ### Script load order
 
 `index.html` loads `lib/d3.v7/d3.v7.min.js`, then `js/constants.js`, the three view files, `js/legend.js`, and `js/visualization.js` last. Each view is a [Reusable Chart](https://bost.ocks.org/mike/chart/), and `visualization.js` links them through one shared `d3.dispatch`.
-
-## Workflow
-
-Since Cameron is the team leader and he owns this GitHub repository, he is designated the project manager and he will deal with merging any pull requests when group members work on their own branches.
