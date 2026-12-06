@@ -268,8 +268,9 @@
       out.html(html);
     }
 
-    // I3: placeholder tooltip so hover is visible while the detail panel is
-    // built. Ashenaffi owns the full version; replace the body below.
+    // I3: shared tooltip for the scatterplot and map: name, both slopes with
+    // their year spans and survey counts, group, the 3-survey caution, and
+    // the notable-country note.
     const tip = d3.select("body").append("div").attr("class", "tooltip").style("opacity", 0);
     dispatch.on("hover.tip", (event, d, source) => {
       const c = source === "map" ? byId.get(d && d.id) : d;

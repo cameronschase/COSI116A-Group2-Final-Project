@@ -1,3 +1,3 @@
-# Put JavaScript libraries you use in this folder
+# Libraries
 
-We already include D3 for you. For each library create a folder including a `LICENSE` text file with the software license for the library.
+* `d3.v7/`: D3 v7 (`d3.v7.min.js`) with its `LICENSE`. This is the only third-party library the page uses.

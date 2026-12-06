@@ -189,6 +189,20 @@ h1, h2, h3 {
 .legend-thin-area { fill: #ffffff; stroke: #c4c9ce; stroke-width: 1px; }
 .legend-hatch-line { stroke: #5f6368; stroke-width: 1.2px; }
 
+/* ---- V3: trajectory panel ---- */
+.trajectory-panel .panel-frame { fill: none; stroke: #cccccc; }
+.trajectory-panel .panel-title { font-size: 14px; font-weight: bold; }
+.trajectory-panel .y-label, .trajectory-panel .x-label { font-size: 12px; fill: #555555; }
+.trajectory-panel .guide { stroke: #888888; stroke-dasharray: 2 2; }
+.trajectory-panel .pt { stroke: #ffffff; stroke-width: 0.8px; }
+.trajectory-tooltip {
+  position: absolute; pointer-events: none; z-index: 1000;
+  background: rgba(255,255,255,0.97); border: 1px solid #999999; border-radius: 4px;
+  padding: 6px 8px; font: 12px/1.4 sans-serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.tip-muted { color: #666666; }
+
 .tip-caution { margin-top: 4px; color: #8a5a00; font-weight: 600; }
 .tip-annotation { margin-top: 4px; padding-top: 4px; border-top: 1px solid #e3e6e9; }
 

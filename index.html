@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   
   <!-- Title -->
-  <title>Project Team 2: Poverty and Education Progress in the UN SDGs, COSI 116A F26</title>
+  <title>Project Team 2: Poverty and Education Progress in the UN SDGs – COSI 116A F26</title>
 
   <!-- CSS Styling -->
   <link rel="stylesheet" href="style.css">
@@ -31,18 +31,18 @@
   <!-- Your writeup goes here -->
   <div class = "content-column">
   
-    <h1>Project Team 2: Poverty and Education Progress in the UN SDGs, COSI 116A F26</h1>
+    <h1>Project Team 2: Poverty and Education Progress in the UN SDGs – COSI 116A F26</h1>
     
-    <p><strong>Cameron Chase</strong>, <strong>Zahira Ramirez Caceres</strong>, <strong>Gianna Crisha-Saludo</strong>, <strong>Ashenaffi Yacob-Haliso</strong></p>
+    <p><strong>Cameron Chase</strong>, <strong>Zahira Ramirez Caceres</strong>, <strong>Gianna Crisha Saludo</strong>, <strong>Ashenaffi Yacob-Haliso</strong></p>
     
     <p>Semester-long Course Project as part of COSI 116A: Information Visualization, taught by <a href="https://cs.brandeis.edu/~dylan/">Prof. Dylan Cashman</a>, <a href="https://cs.brandeis.edu/">Brandeis University</a>.</p>
     
     
     <h1>Motivation</h1>
     
-    <p>The UN adopted 17 Sustainable Development Goals (SDGs) in 2015 with the hope of achieving each and every goal for all member countries worldwide. Since that deadline is rapidly approaching, we were motivated to assess the extent to which the world is on track to meet the goals.</p>
+    <p>The UN adopted 17 Sustainable Development Goals (SDGs) in 2015 with the hope of achieving each and every goal for all member countries worldwide by 2030. Since that deadline is rapidly approaching, we were motivated to assess the extent to which the world is on track to meet the goals.</p>
     <p>The two goals we decided to focus our project on are two goals whose progress we believed would be correlated, <strong>Goal 1: No Poverty</strong> and <strong>Goal 4: Quality Education</strong>. The raw data which reports progress on each goal is reported separately which makes it very difficult to see where the goals move in the same direction and where they diverge.
-      It's possible that a country can lower its extreme poverty rate while upper-secondary enrollment hardly changes and this trend is only visible when trends for both goals are shown side-by-side. So, our motivating questions are based on problems like this. We ask which countries are reducing extreme poverty and raising upper-secondary completion at the same time, which countries are making progress on only one of the two, and whether current trends put each country on a path to meet these goals by 2030.
+      It's possible that a country can lower its extreme poverty rate while upper-secondary completion hardly changes and this trend is only visible when trends for both goals are shown side-by-side. So, our motivating questions are based on problems like this. We ask which countries are reducing extreme poverty and raising upper-secondary completion at the same time, which countries are making progress on only one of the two, and whether current trends put each country on a path to meet these goals by 2030.
     </p>
     <p>Our intended users range from students and teachers studying UN initiatives to UN staff, diplomats, and nonprofit managers deciding where to direct attention and funding. These users differ in digital literacy and in experience reading visualizations. They need a tool that is easy to read at a glance and also gives detail on demand. We assume users already know what each goal is, so we do not explain the goals individually.
       As such, we built an interactive visualization that places each country's yearly poverty trend against its yearly education trend. A linked world map shows where each pattern occurs, and a trajectory panel lets users inspect a country's actual survey data. Adjustable thresholds let each user decide what counts as meaningful progress. We also aim to let users position themselves within the data and to point them toward organizations working to close these gaps.
@@ -154,16 +154,16 @@
     <h2>Trajectory Panel</h2>
 
     <figure>
-      <img src="images/Trajectory Panel.png" alt="Two stacked line charts of extreme poverty rate and upper-secondary completion rate by year for [COUNTRIES], with survey points, solid lines between surveys and dashed least-squares trend lines.">
-      <figcaption>Survey history for [COUNTRIES]. Solid lines connect measured surveys, and dashed lines are the least-squares trends that place each country in the scatterplot.</figcaption>
+      <img src="images/Trajectory Panel.png" alt="Two stacked line charts of extreme poverty rate and upper-secondary completion rate by year for Canada, the United States and Mexico, with survey points, solid lines between surveys and dashed least-squares trend lines.">
+      <figcaption>Survey history for Canada, the United States and Mexico. Solid lines connect measured surveys, and dashed lines are the least-squares trends that place each country in the scatterplot.</figcaption>
     </figure>
 
-    <p>The trajectory panel fills in when countries are selected. Each selected country appears in both charts, which share one year axis so the two indicators line up in time. This panel shows the data behind each point in the scatterplot. A viewer can see whether a trend rests on many evenly spaced surveys or on a few points far apart. The three selected countries, Canada, USA, and Mexico show many interesting trends. Notably, Canada and USA have very high upper-secondary completion rates and very low levels of extreme poverty. Due to the lack of change in the data over many years for the USA, it is highlight in pink. Meixco however is noticeably trending in the right direction for upper-secondary education, but trending negatively for extreme poverty.</p>
+    <p>The trajectory panel fills in when countries are selected. Each selected country appears in both charts, which share one year axis so the two indicators line up in time. This panel shows the data behind each point in the scatterplot. A viewer can see whether a trend rests on many evenly spaced surveys or on a few points far apart. The three selected countries, Canada, the USA, and Mexico, show many interesting trends. Notably, Canada and the USA have very high upper-secondary completion rates and very low levels of extreme poverty. Because the USA's data changed little over many years, it is highlighted in pink. Mexico raised its upper-secondary completion rate from 32.6% in 2000 to 65.6% in 2024. Its extreme poverty rate also fell, from 16.3% to 1.6%, but its trend of 0.54 pp/yr is below the default threshold of 1 pp/yr, so Mexico is shown in orange as "Completion improved only."</p>
 
     <h2>Details on Demand</h2>
 
     <figure>
-      <img src="images/Tooltip.png" alt="A tooltip over a scatterplot point for [COUNTRY] listing its group, both slopes, the year span of each trend and the number of surveys behind each.">
+      <img src="images/Tooltip.png" alt="A tooltip over the scatterplot point for Liberia listing its group, both slopes, the year span of each trend and the number of surveys behind each.">
       <figcaption>Hovering a point shows its group, both slopes, the years each trend covers and how many surveys each uses.</figcaption>
     </figure>
 
@@ -173,11 +173,11 @@
 
     <div style="display: flex; gap: 1em;">
       <figure style="flex: 1;">
-        <img src="images/Threshold 1.png" alt="Scatterplot and map with the completion threshold at [VALUE A] pp/yr.">
+        <img src="images/Threshold 1.png" alt="Scatterplot and map with the completion threshold at 1 pp/yr.">
         <figcaption>Completion threshold at 1 pp/yr.</figcaption>
       </figure>
       <figure style="flex: 1;">
-        <img src="images/Threshold 2.png" alt="Scatterplot and map with the completion threshold at [VALUE B] pp/yr, with more countries in the lower groups.">
+        <img src="images/Threshold 2.png" alt="Scatterplot and map with the completion threshold at 2 pp/yr, with more countries in the lower groups.">
         <figcaption>Completion threshold at 2 pp/yr.</figcaption>
       </figure>
     </div>
@@ -187,7 +187,7 @@
     <h2>Where Does Your Country Fit?</h2>
 
     <figure>
-      <img src="images/Fit Panel.png" alt="The Where does your country fit panel with [COUNTRY] chosen, comparing its progress with other countries and its sub-region and listing organizations working on these goals.">
+      <img src="images/Fit Panel.png" alt="The Where does your country fit panel with Paraguay chosen, comparing its progress with other countries and its sub-region and listing organizations working on these goals.">
       <figcaption>The personalization panel with Paraguay selected.</figcaption>
     </figure>
 
@@ -339,7 +339,7 @@
 
     <h2>Usability Testing (Peer Evaluation)</h2>
 
-    <p>Three peers reviewed the design we submitted using the course's ICE-T form, which rates statements under Insight, Time, Essence, and Confidence on a 1 to 7 scale, and asks for comments. The comments refer to the Tableau prototype's colors, footnote, and empty trend view which helped us guide our interactive visualization designing process.</p>
+    <p>Three peers reviewed the design we submitted using the course's ICE-T form, which rates statements under Insight, Time, Essence, and Confidence on a 1 to 7 scale, and asks for comments. The comments refer to the Tableau prototype's colors, footnote, and empty trend view which helped guide the design of our interactive visualization.</p>
 
     <p>The reviewers liked the linked views and the map. One wrote that "the linked scatterplot, map, and trend view work really well together," another that "the map is visually appealing," and one noted that the tooltip "shows the time span behind each country's trends." We kept all of these. The lowest ratings and the critical comments clustered on a few problems, which the below table pairs with the change we made in the final design.</p>
 
@@ -389,7 +389,7 @@
 
     <h1>Conclusion</h1>
 
-    <p>With the 2030 deadline for the Sustainable Development Goals approaching, we set out to assess whether progress on Goal 1: No Poverty and Goal 4: Quality Education is happening together. To do this, we built an interactive D3 visualization that places each country's yearly poverty trend against its yearly education trend for 116 countries between 2000 and 2025. A linked world map shows where each pattern occurs, a trajectory panel shows each country's actual survey data, and a country panel lets users position themselves within the data and find organizations working to close these gaps. Adjustable thresholds let each user decide what counts as meaningful progress rather than having us decide for them. Our main finding is that the two goals do not always move together. Some of the patterns that helped with this assessment include the choice of colors for representing the groups; and how it made the overall visualization more effective. This challenges the assumption we started with, that progress on poverty and education would be closely correlated, and shows why the two goals should be viewed side by side.</p>
+    <p>With the 2030 deadline for the Sustainable Development Goals approaching, we set out to assess whether progress on Goal 1: No Poverty and Goal 4: Quality Education is happening together. To do this, we built an interactive D3 visualization that places each country's yearly poverty trend against its yearly education trend for 116 countries between 2000 and 2025. A linked world map shows where each pattern occurs, a trajectory panel shows each country's actual survey data, and a country panel lets users position themselves within the data and find organizations working to close these gaps. Adjustable thresholds let each user decide what counts as meaningful progress rather than having us decide for them. Our main finding is that the two goals do not always move together. At the default threshold of 1 pp/yr, 21 of the 116 countries reduced extreme poverty without a matching rise in upper-secondary completion, and 16 of those 21 are in Africa. This challenges the assumption we started with, that progress on poverty and education would be closely correlated, and shows why the two goals should be viewed side by side.</p>
 
     <h2>Limitations</h2>
 
@@ -403,9 +403,16 @@
     <h1>Acknowledgments</h1>
         
     <ul>
+      <li>The page layout, stylesheet base, favicons, folder structure and README setup instructions come from the COSI 116A course project template provided by Prof. Dylan Cashman.</li>
+      <li>"Fork me on GitHub" ribbon: <a href="https://codepo8.github.io/css-fork-on-github-ribbon/">CSS fork on GitHub ribbon</a> by Christian Heilmann.</li>
       <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock.</li>
+      <li>Each view follows Mike Bostock's <a href="https://bost.ocks.org/mike/chart/">Towards Reusable Charts</a> pattern.</li>
+      <li>Indicator data: the <a href="https://unstats.un.org/sdgs/dataportal">UN SDG Global Database</a>, UN Statistics Division.</li>
       <li>Country boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:50m (public domain), via the <a href="https://github.com/topojson/world-atlas">world-atlas</a> package (ISC license), simplified with <a href="https://github.com/mbloch/mapshaper">mapshaper</a>.</li>
-      <li>We used <a href="https://www.anthropic.com/claude">Claude</a> (Claude Opus 5.5, Anthropic) through <a href="https://www.anthropic.com/claude-code">Claude Code</a> to help write and test parts of the visualization code. We directed the work and decided which changes to keep.</li>
+      <li>Region and sub-region names: the UN M49 standard via the <a href="https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes">ISO-3166-Countries-with-Regional-Codes</a> table.</li>
+      <li>The four group colors are from the Okabe–Ito colorblind-safe palette (Masataka Okabe and Kei Ito, <a href="https://jfly.uni-koeln.de/color/">Color Universal Design</a>).</li>
+      <li>The organizations listed in "Where does your country fit?" link to their own websites.</li>
+      <li>We used <a href="https://www.anthropic.com/claude">Claude</a> (Claude Opus 5.5, Anthropic) through <a href="https://www.anthropic.com/claude-code">Claude Code</a> to help write and test parts of the visualization code, to update the README, and to proofread and correct parts of this write-up. We directed the work and decided which changes to keep.</li>
     </ul>
     
   </div>

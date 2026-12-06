@@ -109,14 +109,12 @@ function trajectoryPanel() {
 
     // Panel frames, titles, y-axis labels
     gPanels.append("rect").attr("x", margin.left).attr("y", d => d.top)
-      .attr("width", innerW).attr("height", d => d.h)
-      .attr("fill", "none").attr("stroke", "#ccc");
-    gPanels.append("text").attr("x", margin.left).attr("y", d => d.top - 8)
-      .attr("font-size", 14).attr("font-weight", "bold").text(d => d.title);
+      .attr("class", "panel-frame").attr("width", innerW).attr("height", d => d.h);
+    gPanels.append("text").attr("class", "panel-title")
+      .attr("x", margin.left).attr("y", d => d.top - 8).text(d => d.title);
     gPanels.append("text").attr("class", "y-label")
       .attr("transform", d => `translate(16,${d.top + d.h / 2}) rotate(-90)`)
-      .attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555")
-      .text(d => d.yLabel);
+      .attr("text-anchor", "middle").text(d => d.yLabel);
     gPanels.append("g").attr("class", "y-axis")
       .attr("transform", `translate(${margin.left},0)`);
     gPanels.append("clipPath").attr("id", d => "traj-clip-" + d.key)
@@ -129,25 +127,19 @@ function trajectoryPanel() {
       .attr("transform", `translate(0,${panels[1].top + panelH})`)
       .call(d3.axisBottom(x).tickFormat(d3.format("d"))
         .tickValues(d3.range(xDomain[0], xDomain[1] + 1, 5)));
-    gRoot.append("text").attr("x", margin.left + innerW / 2).attr("y", height - 8)
-      .attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555")
-      .text("Year");
+    gRoot.append("text").attr("class", "x-label")
+      .attr("x", margin.left + innerW / 2).attr("y", height - 8)
+      .attr("text-anchor", "middle").text("Year");
 
     // Hover guide + empty-state message
     guide = gRoot.append("line").attr("class", "guide")
       .attr("y1", margin.top).attr("y2", panels[1].top + panelH)
-      .attr("stroke", "#888").attr("stroke-dasharray", "2,2").style("display", "none");
+      .style("display", "none");
 
-    // Tooltip (HTML div so it can overflow the SVG). Styled inline so it works
-    // without touching style.css.
-    tip = d3.select("body").append("div");
-    tip.attr("class", "trajectory-tooltip")
-      .style("position", "absolute").style("pointer-events", "none")
-      .style("background", "rgba(255,255,255,0.97)").style("border", "1px solid #999")
-      .style("border-radius", "4px").style("padding", "6px 8px")
-      .style("font", "12px sans-serif").style("line-height", "1.4")
-      .style("box-shadow", "0 2px 6px rgba(0,0,0,.2)").style("display", "none")
-      .style("z-index", 1000);
+    // Tooltip (HTML div so it can overflow the SVG); styled by
+    // .trajectory-tooltip in style.css.
+    tip = d3.select("body").append("div")
+      .attr("class", "trajectory-tooltip").style("display", "none");
 
     // Transparent overlay captures the mouse across both panels
     overlay = gRoot.append("rect").attr("class", "overlay")
@@ -225,7 +217,7 @@ function trajectoryPanel() {
         dots.enter().append("circle").attr("class", "pt")
           .merge(dots).attr("r", 3)
           .attr("cx", q => x(q.year)).attr("cy", q => p.y(q.value))
-          .attr("fill", colorOf(d)).attr("stroke", "#fff").attr("stroke-width", 0.8);
+          .attr("fill", colorOf(d));
       });
     });
     onLeave();
@@ -255,10 +247,10 @@ function trajectoryPanel() {
 
     const unit = panel.key === "poverty" ? "% in extreme poverty" : "% completion";
     tip.html(
-      `<b>${c.name}</b> <span style="color:#666">(${c.group})</span><br>` +
+      `<b>${c.name}</b> <span class="tip-muted">(${c.group})</span><br>` +
       `${best.q.year}: <b>${best.q.value.toFixed(1)}</b> ${unit}<br>` +
-      `Poverty removed: ${SDG.labelSlope(c._trend.povertyRemoved)} <span style="color:#666">(${SDG.fmtYears(c._span.poverty)})</span><br>` +
-      `Completion gained: ${SDG.labelSlope(c._trend.completionGained)} <span style="color:#666">(${SDG.fmtYears(c._span.completion)})</span>`
+      `Poverty removed: ${SDG.labelSlope(c._trend.povertyRemoved)} <span class="tip-muted">(${SDG.fmtYears(c._span.poverty)})</span><br>` +
+      `Completion gained: ${SDG.labelSlope(c._trend.completionGained)} <span class="tip-muted">(${SDG.fmtYears(c._span.completion)})</span>`
     ).style("display", "block");
     // Keep the tooltip on screen: flip it to the left of the pointer near the right edge.
     const tw = tip.node().offsetWidth;
